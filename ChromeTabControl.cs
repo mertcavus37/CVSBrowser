@@ -51,7 +51,7 @@ namespace CVSBrowser
         }
 
         // Get the actual clickable area of tabs (excluding empty space)
-        private Rectangle GetActualTabsArea()
+        public Rectangle GetActualTabsArea()
         {
             if (TabCount == 0)
                 return Rectangle.Empty;

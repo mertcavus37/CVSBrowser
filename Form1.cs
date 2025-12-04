@@ -512,6 +512,8 @@ namespace WinFormsApp1
                 case Keys.Control | Keys.T:
                     // Ctrl+N or Ctrl+T - New Tab with Google.com
                     _ = CreateNewTab(homeUrl);
+                    addressBar.Focus();
+                    addressBar.SelectAll();
                     return true;
 
                 case Keys.Control | Keys.W:
@@ -880,9 +882,9 @@ namespace WinFormsApp1
                 var tabIndex = browserTabs.IndexOf(tab);
                 if (tabIndex >= 0 && tabIndex < chromeTabControl.TabPages.Count)
                 {
-                    chromeTabControl.TabPages[tabIndex].Text = title;
-                    chromeTabControl.Invalidate();
-                }
+                        chromeTabControl.TabPages[tabIndex].Text = title;
+                        chromeTabControl.Invalidate();
+                    }
 
                 SaveBrowserSession();
             });
@@ -928,7 +930,8 @@ namespace WinFormsApp1
                 }
                 else
                 {
-                    addressBar.Text = currentTab.Url;
+                    if (addressBar.Text != currentTab.Url)
+                        addressBar.Text = currentTab.Url;
                 }
             }
             else if (addressBar != null)
